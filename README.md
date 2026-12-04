@@ -40,6 +40,28 @@ Averages from 1 November 2025 to 31 October 2026, for the 53 sensors with at lea
 - **Checked zones only in comparisons.** 49 zones are fine and 2 were adjusted. 2 could not be verified and stay on the map, but they are left out of medians and rankings. 4 sensors have no zone. See the `zone_check` and `note` columns of [`data/counts/sensors.csv`](data/counts/sensors.csv).
 - **Missing hours stay missing.** Averages use the hours each sensor reported, never filled in.
 
+## People walking the footpaths
+
+A count an hour says how many people pass, not what it is like to walk there. Plotlay's footpath walkers turn each zone's weekday count into people walking along it, both ways, each at a pace of their own (a mean of 1.34 m/s with a spread of 0.26 m/s; Weidmann 1993, Helbing, Farkas and Vicsek 2000). They keep left, pass on the right where there is room, step aside for people coming the other way and slow down where it gets crowded (Weidmann's speed and density relation). They stay inside the zone's outline.
+
+![The walkers on the counted footpaths at 5 pm on a weekday](visuals/walkers_city_16x9.png)
+
+| Weekday, simulated walkers (3 seeds x 900 s) | |
+|---|---|
+| Southern Cross Station, 8 am | about 60 people at once on 107 m: 7.9 m² each |
+| Flinders La and Swanston St (West), 5 pm | 0.72 people a metre, one every 1.4 m; 11.5 m² each on 8.3 m |
+| Bourke Street Mall (South), 1 pm | about 86 people on 204 m: 26 m² each |
+| QVM, Franklin St (North), midday | about 1.5 people on 36 m: 77 m² each |
+| All 53 zones | about 1,560 walkers at 5 pm, 21 at 4 am |
+| Median of 51 compared zones, busiest hour | 17.9 m² each |
+
+At its busiest hour every compared zone stays at Fruin's level of service A on average. The walkers' space each is a little roomier than the steady 1.2 m/s estimate above, because most of them walk faster than that. Every zone at every hour is in [`data/walkers/walkers_weekday_by_hour.csv`](data/walkers/walkers_weekday_by_hour.csv).
+
+![The same walkers in 3D on Swanston Street at 5 pm, among the OpenStreetMap buildings](visuals/walkers_swanston_3d.png)
+
+- **A simulation, not tracked people.** The sensors count people passing and record nobody's path. Each hour's count is split evenly between the two directions and spread at random through the hour.
+- **Hourly averages smooth the tight moments**: a train emptying onto the footpath, a tram stop, a café's tables.
+
 ## How it was made with Plotlay
 
 1. **A map project** on the Geoscience Australia base map, and a **Data layer** called Footpaths ([Data layers](https://www.getplotlay.com/features)).
@@ -60,6 +82,7 @@ The portal addresses linked in step 6 are in [`data/README.md`](data/README.md).
 | Folder | What |
 |---|---|
 | [`data/geometry/`](data/geometry) | The 53 footpath zones from Plotlay: GeoJSON, TopoJSON, CSV with WKT. Key: the sensor's `location_id` |
+| [`data/walkers/`](data/walkers) | `walkers_weekday_by_hour.csv`: every zone at every weekday hour played as walkers and measured |
 | [`data/counts/`](data/counts) | `sensors.csv` (the 57 reliable sensors, their zones and checks), `hour_of_day.csv` (weekday and weekend hourly averages), `daily_totals.csv` |
 | [`python/`](python) | A narrated notebook that recomputes every number here: [`footpaths_through_a_day.ipynb`](python/footpaths_through_a_day.ipynb) |
 | [`powerbi/`](powerbi) | A Power BI Project (`.pbip`). Start with [`powerbi/OPEN-ME.md`](powerbi/OPEN-ME.md) |
@@ -84,5 +107,6 @@ Open `powerbi/MelbourneFootpaths.pbip` in Power BI Desktop and select Refresh. [
 - Pedestrian counts (Pedestrian Counting System, counts per hour) and sensor locations: City of Melbourne Open Data, data.melbourne.vic.gov.au, licensed under CC BY 4.0. Changes: averaged by hour of the day for weekdays and weekends, and added up by day.
 - Footpaths, 2023 building footprints and road corridors: City of Melbourne Open Data, CC BY 4.0. The zones are the council's footpath outlines picked in Plotlay, plus one strip along a council footpath.
 - Base map in the app: © Commonwealth of Australia (Geoscience Australia), CC BY 4.0.
+- Buildings in the 3D picture: © OpenStreetMap contributors (ODbL), tiles Protomaps. Not in the data files.
 
 This is independent work using open data, not endorsed by the City of Melbourne. Full credits are in [`NOTICE`](NOTICE).
